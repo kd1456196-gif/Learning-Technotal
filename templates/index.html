@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Generator</title>
+<style>
+  body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1e1e2e; color: #fff; }
+  .box { background: #2a2a3e; padding: 30px; border-radius: 12px; width: 320px; display: flex; flex-direction: column; gap: 12px; }
+  input { padding: 10px; border-radius: 8px; border: none; }
+  #password { font-size: 16px; text-align: center; }
+  button { padding: 12px; border: none; border-radius: 8px; background: #6c5ce7; color: #fff; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Password Generator</h1>
+    <label>Letters amount</label>
+    <input type="number" id="lettersAmount" value="8" min="0">
+    <label>Numbers amount</label>
+    <input type="number" id="numbersAmount" value="4" min="0">
+    <label>Symbols amount</label>
+    <input type="number" id="symbolsAmount" value="2" min="0">
+    <button id="generate">Generate</button>
+    <input id="password" readonly placeholder="Your password">
+    <button id="copy">Copy</button>
+  </div>
+<script>
+  document.getElementById('generate').addEventListener('click', async () => {
+    const res = await fetch('/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        letters: +document.getElementById('lettersAmount').value,
+        numbers: +document.getElementById('numbersAmount').value,
+        symbols: +document.getElementById('symbolsAmount').value
+      })
+    });
+    const data = await res.json();
+    document.getElementById('password').value = data.password;
+  });
+  document.getElementById('copy').addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById('password').value);
+    alert('Copied!');
+  });
+</script>
+</body>
+</html>
