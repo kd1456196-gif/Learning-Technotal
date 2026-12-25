@@ -1,4 +1,4 @@
-#########################################################################
+#########################################
 Features
 Choose how many letters, numbers, and symbols to include
 Characters are shuffled so the password is not in a predictable order
@@ -23,5 +23,5 @@ password-generator/
     What I learned
     Html file can`t connected directly with python like javascript
     to connect with html i need to use Flask Liberary
-    ####################################################################################
+    ######################################
                                                                YAR ZAR WIN
