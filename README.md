@@ -1,4 +1,3 @@
-#########################################
 Features
 Choose how many letters, numbers, and symbols to include
 Characters are shuffled so the password is not in a predictable order
